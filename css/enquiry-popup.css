@@ -1,0 +1,27 @@
+/* Enquiry popup (public pages) */
+.enquiry-popup { position: fixed; right: 16px; bottom: calc(16px + var(--enquiry-lift, 0px)); z-index: 1035; width: 300px; max-height: calc(100vh - 32px - var(--enquiry-lift, 0px)); overflow-y: auto; padding: 18px; border: .5px solid #D5DEEA; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(16, 43, 80, .18); }
+.enquiry-popup[hidden] { display: none; }
+.enquiry-popup.is-entering { animation: enquiry-in .3s ease both; }
+@keyframes enquiry-in { from { opacity: 0; transform: translateX(calc(100% + 16px)); } to { opacity: 1; transform: none; } }
+.enquiry-popup-close { position: absolute; top: 12px; right: 12px; width: .7em; height: .7em; }
+.enquiry-popup-title { margin: 0 28px 6px 0; color: #102B50; font: 700 18px var(--font-heading); }
+.enquiry-popup-text { margin-bottom: 12px; color: #4B5563; font-size: 13px; line-height: 1.5; }
+.enquiry-popup-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.enquiry-popup-chips a { padding: 4px 12px; border: 1px solid #D9A441; border-radius: 999px; color: #102B50; font-size: 12px; font-weight: 600; text-decoration: none; }
+.enquiry-popup-chips a:hover { color: #102B50; background: #F3DBA8; }
+.enquiry-popup .btn { display: flex; align-items: center; justify-content: center; width: 100%; margin: 0; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.enquiry-popup .enquiry-popup-whatsapp { margin-bottom: 8px; color: #102B50; background: #F3DBA8; border: 1px solid #F3DBA8; }
+.enquiry-popup .enquiry-popup-whatsapp:hover { color: #102B50; background: #EBCB85; border-color: #EBCB85; }
+.enquiry-popup .enquiry-popup-call { color: #fff; background: #102B50; border: 1px solid #102B50; }
+.enquiry-popup .enquiry-popup-call:hover { color: #fff; background: #1C416F; border-color: #1C416F; }
+.enquiry-popup a:focus-visible, .enquiry-popup button:focus-visible { outline: 3px solid #D9A441; outline-offset: 2px; box-shadow: none; }
+
+@media (max-width: 768px) {
+    .enquiry-popup { left: 12px; right: 12px; bottom: calc(12px + var(--enquiry-lift, 0px)); width: auto; max-height: calc(100vh - 24px - var(--enquiry-lift, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .enquiry-popup.is-entering { animation: none; }
+}
+@media print {
+    .enquiry-popup { display: none; }
+}
